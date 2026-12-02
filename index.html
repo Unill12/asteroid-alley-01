@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Asteroid Alley — one prompt, one game</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #05030f; }
+  #game { display: block; width: 100vw; height: 100vh; touch-action: none; cursor: crosshair; }
+  #hint {
+    position: fixed; left: 0; right: 0; bottom: 14px; text-align: center;
+    color: rgba(255,255,255,.55); font: 14px/1.4 system-ui, sans-serif;
+    pointer-events: none; letter-spacing: .04em;
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hint">Arrows / WASD / drag to fly &nbsp;·&nbsp; dodge asteroids &nbsp;·&nbsp; grab stars &nbsp;·&nbsp; 60 seconds</div>
+<script src="./game.js"></script>
+</body>
+</html>
