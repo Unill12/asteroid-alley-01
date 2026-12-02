@@ -514,6 +514,14 @@
   }
 
   if (DEMO) reset(); // autopilot starts at once in demo mode
+  // Deterministic snapshot hook (?snap=1): no rAF loop; the caller steps
+  // the fixed-timestep simulation and draws, so every frame is reproducible.
+  let rafId = 0;
+  window.__aaSnap = (steps) => { for (let i = 0; i < steps; i++) step(STEP); draw(); };
   window.__aaState = () => ({ state, score, lives, timeLeft: Math.ceil(timeLeft), asteroids: asteroids.length, stars: stars.length, shipX: Math.round(ship.x), shipY: Math.round(ship.y) });
-  requestAnimationFrame(frame);
+  if (params.get("snap") === "1") {
+    draw();
+  } else {
+    rafId = requestAnimationFrame(frame);
+  }
 })();
